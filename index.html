@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>墨水屏工具导航</title>
+<title>E的工具箱</title>
+<meta name="description" content="1215548.github.io E的工具箱：墨水屏取模与控制台、简历编辑器。">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    max-width: 720px; margin: 0 auto; padding: 32px 16px 48px;
     min-height: 100vh;
     background: #050810;
     background-image:
@@ -16,11 +18,9 @@
       linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-    color: #e6f1ff;
-    padding: 32px 16px 40px;
+    color: #e6f1ff; line-height: 1.6;
   }
-  .wrap { max-width: 560px; margin: 0 auto; position: relative; }
-  /* 顶部状态栏 */
+  /* 顶部状态栏（本地科技风保留） */
   .status {
     display: flex; justify-content: space-between; align-items: center;
     font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
@@ -33,78 +33,154 @@
   .status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; margin-right: 6px; animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
+  header { text-align: center; margin-bottom: 24px; }
   h1 {
-    text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 0.08em;
+    font-size: 26px; font-weight: 800; letter-spacing: 0.08em; margin: 0 0 6px;
     background: linear-gradient(90deg, #fff 20%, #00d4ff 50%, #00ff88 80%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     text-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
-    margin-bottom: 8px;
   }
-  h1::before, h1::after { content: "//"; color: #00d4ff; -webkit-text-fill-color: #00d4ff; font-family: monospace; font-size: 18px; margin: 0 8px; opacity: 0.7; }
-  p.sub {
-    text-align: center; color: #7a8ba8; font-size: 12px; letter-spacing: 0.18em;
-    font-family: "SF Mono", Consolas, monospace; margin-bottom: 20px;
-  }
-  p.tip {
+  .sub { color: #7a8ba8; font-size: 12px; letter-spacing: 0.18em; font-family: "SF Mono", Consolas, monospace; margin: 0; }
+  .tip {
     background: rgba(0, 212, 255, 0.06);
     border: 1px solid rgba(0, 212, 255, 0.25);
     border-left: 3px solid #00d4ff;
     border-radius: 8px;
-    padding: 13px 14px; font-size: 13px; color: #b8c7dd; line-height: 1.7; margin-bottom: 20px;
+    padding: 13px 14px; font-size: 13px; color: #b8c7dd; line-height: 1.7; margin: 20px 0 24px; text-align: left;
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.06) inset;
   }
-  p.tip b { color: #00d4ff; }
-  p.tip::before { content: "⚠ SYSTEM NOTICE"; display: block; font-family: monospace; font-size: 10px; letter-spacing: 0.15em; color: #00d4ff; margin-bottom: 4px; }
-
-  a.btn {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    text-decoration: none; color: #e6f1ff;
+  .tip b { color: #00d4ff; }
+  .search {
+    width: 100%; padding: 12px 16px; font-size: 16px; border-radius: 10px;
+    border: 1px solid rgba(0, 212, 255, 0.25); background: rgba(255,255,255,0.04); color: #e6f1ff;
+    outline: none; margin-bottom: 24px;
+  }
+  .search::placeholder { color: #55677f; }
+  .search:focus { border-color: #00d4ff; box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15), 0 0 20px rgba(0, 212, 255, 0.15); }
+  h2 { font-size: 15px; margin: 28px 4px 12px; color: #00d4ff; font-family: "SF Mono", Consolas, monospace; letter-spacing: 0.12em; }
+  h2::before { content: "// "; opacity: 0.7; }
+  h2:first-of-type { margin-top: 0; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 560px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  a.card {
+    display: block; text-decoration: none; color: #e6f1ff;
     background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-    border: 1px solid rgba(0, 212, 255, 0.22);
-    border-radius: 10px;
-    padding: 16px 18px; margin: 12px 0; font-size: 16px; font-weight: 600;
+    border: 1px solid rgba(0, 212, 255, 0.22); border-radius: 10px;
+    padding: 18px; position: relative; overflow: hidden;
     backdrop-filter: blur(8px);
     transition: all 0.2s ease;
-    position: relative; overflow: hidden;
   }
-  a.btn::before {
+  a.card::before {
     content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
     background: linear-gradient(#00d4ff, #00ff88); opacity: 0.9;
   }
-  a.btn::after { content: "›"; font-size: 24px; color: #00d4ff; font-weight: 300; transition: transform 0.2s; }
-  a.btn:hover, a.btn:active {
-    border-color: #00d4ff; background: rgba(0, 212, 255, 0.10);
-    box-shadow: 0 0 24px rgba(0, 212, 255, 0.25), 0 4px 20px rgba(0,0,0,0.4);
-    transform: translateY(-1px);
+  a.card:hover, a.card:focus-visible {
+    transform: translateY(-2px); border-color: #00d4ff;
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.25), 0 4px 20px rgba(0,0,0,0.4); outline: none;
   }
-  a.btn:hover::after { transform: translateX(4px); }
-  a.btn .t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  a.btn .name { font-family: "SF Mono", Consolas, monospace; letter-spacing: 0.02em; }
-  a.btn small { color: #7a8ba8; font-size: 13px; font-weight: 400; }
-  a.btn .idx { font-family: monospace; font-size: 11px; color: #00d4ff; opacity: 0.6; }
-
-  .foot {
-    text-align: center; margin-top: 28px; padding-top: 16px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    font-family: monospace; font-size: 11px; letter-spacing: 0.12em; color: #55677f;
+  a.card:active { transform: translateY(0); }
+  .card .icon { font-size: 22px; }
+  .card .name { font-size: 17px; font-weight: 700; margin-top: 6px; word-break: break-all; font-family: "SF Mono", Consolas, monospace; }
+  .card .desc { font-size: 14px; color: #7a8ba8; margin-top: 4px; }
+  .card .path {
+    display: inline-block; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: #00d4ff; background: rgba(0, 212, 255, 0.10);
+    padding: 2px 8px; border-radius: 999px; word-break: break-all;
   }
-  .foot span { color: #00d4ff; }
+  .card .tag {
+    float: right; font-size: 12px; color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 999px; padding: 1px 8px;
+  }
+  #empty { display: none; text-align: center; color: #7a8ba8; padding: 32px 0; }
+  footer { text-align: center; color: #55677f; font-size: 12px; margin-top: 36px; font-family: monospace; letter-spacing: 0.12em; }
+  footer a { color: #00d4ff; text-decoration: none; }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.0</span></div>
+  <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.0</span></div>
 
-    <h1>墨水屏工具导航</h1>
-    <p class="sub">1215548.GITHUB.IO</p>
-    <p class="tip">📱 <b>iOS 用户请用 Bluefy 浏览器</b>打开 <b>bluefy_</b> 开头的页面（iPhone 自带的 Safari 及所有 iOS 浏览器都不支持 Web Bluetooth）。</p>
+  <header>
+    <h1>🧰 E的工具箱</h1>
+    <p class="sub">1215548.GITHUB.IO · 全部为站内链接</p>
+  </header>
 
-    <a class="btn" href="bluefy_BWR_v1.html"><span class="t"><span class="name">bluefy_BWR_v1</span><small>三色取模工具 · Bluefy 版</small></span><span class="idx">01</span></a>
-    <a class="btn" href="bluefy_v3.html"><span class="t"><span class="name">bluefy_v3</span><small>控制台 · Bluefy 版</small></span><span class="idx">02</span></a>
-    <a class="btn" href="ds9.html"><span class="t"><span class="name">ds9</span><small>墨韵控制台</small></span><span class="idx">03</span></a>
-    <a class="btn" href="BWR-Eink.html"><span class="t"><span class="name">eink-bwr</span><small>三色墨水屏取模工具</small></span><span class="idx">04</span></a>
+  <p class="tip">📱 <b>iOS 用户请用 Bluefy 浏览器</b>打开 <b>bluefy_</b> 开头的页面（iPhone 自带的 Safari 及所有 iOS 浏览器都不支持 Web Bluetooth）。</p>
 
-    <div class="foot">POWERED BY <span>WEB BLUETOOTH</span> · E-INK TOOLS</div>
-  </div>
+  <input class="search" id="search" type="search" placeholder="搜索工具，比如：取模、控制台、简历…" aria-label="搜索工具">
+
+  <section data-group>
+    <h2>墨水屏工具</h2>
+    <div class="cards">
+      <a class="card" href="elink/bluefy_BWR_v1.html">
+        <span class="tag">Bluefy</span><span class="icon">🎨</span>
+        <div class="name">bluefy_BWR_v1</div>
+        <div class="desc">三色取模工具 · Bluefy 版</div>
+        <span class="path">elink/bluefy_BWR_v1.html</span>
+      </a>
+      <a class="card" href="elink/bluefy_v3.html">
+        <span class="tag">Bluefy</span><span class="icon">🎛️</span>
+        <div class="name">bluefy_v3</div>
+        <div class="desc">控制台 · Bluefy 版</div>
+        <span class="path">elink/bluefy_v3.html</span>
+      </a>
+      <a class="card" href="elink/ds9.html">
+        <span class="icon">🖥️</span>
+        <div class="name">ds9</div>
+        <div class="desc">墨韵控制台</div>
+        <span class="path">elink/ds9.html</span>
+      </a>
+      <a class="card" href="elink/BWR-Eink.html">
+        <span class="icon">🖨️</span>
+        <div class="name">BWR-Eink</div>
+        <div class="desc">三色墨水屏取模工具</div>
+        <span class="path">elink/BWR-Eink.html</span>
+      </a>
+    </div>
+  </section>
+
+  <section data-group>
+    <h2>简历工具</h2>
+    <div class="cards">
+      <a class="card" href="resume/r14-muse-jsonsave.html">
+        <span class="tag">新</span><span class="icon">📄</span>
+        <div class="name">r14-muse-jsonsave</div>
+        <div class="desc">简历编辑器 · 高度可定制版</div>
+        <span class="path">resume/r14-muse-jsonsave.html</span>
+      </a>
+    </div>
+  </section>
+
+  <p id="empty">没有找到匹配的工具，换个关键词试试。</p>
+
+  <footer>
+    POWERED BY <a href="https://1215548.github.io/">1215548.GITHUB.IO</a> · WEB BLUETOOTH
+  </footer>
+
+  <script>
+    // 纯原生 JS，无外部依赖，GitHub Pages 可直接用
+    (function () {
+      var input = document.getElementById('search');
+      var empty = document.getElementById('empty');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.style.display = hit ? '' : 'none';
+          if (hit) visible++;
+        });
+        groups.forEach(function (group) {
+          var any = Array.prototype.slice.call(group.querySelectorAll('a.card'))
+            .some(function (card) { return card.style.display !== 'none'; });
+          group.style.display = any ? '' : 'none';
+        });
+        empty.style.display = visible ? 'none' : 'block';
+      });
+    })();
+  </script>
 </body>
 </html>
