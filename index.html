@@ -9,7 +9,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    max-width: 720px; margin: 0 auto; padding: 32px 16px 48px;
+    max-width: 720px; margin: 0 auto; padding: 28px 16px 48px;
     min-height: 100vh;
     background: #050810;
     background-image:
@@ -20,20 +20,20 @@
     background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
     color: #e6f1ff; line-height: 1.6;
   }
-  /* 顶部状态栏（本地科技风保留） */
+  /* 顶部状态栏（科技风保留） */
   .status {
     display: flex; justify-content: space-between; align-items: center;
     font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
     font-size: 11px; letter-spacing: 0.12em; color: #00d4ff;
     text-transform: uppercase;
-    padding: 8px 2px 16px;
+    padding: 8px 2px 14px;
     border-bottom: 1px solid rgba(0, 212, 255, 0.18);
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .status .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; margin-right: 6px; animation: pulse 2s infinite; }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
-  header { text-align: center; margin-bottom: 24px; }
+  header { text-align: center; margin-bottom: 18px; }
   h1 {
     font-size: 26px; font-weight: 800; letter-spacing: 0.08em; margin: 0 0 6px;
     background: linear-gradient(90deg, #fff 20%, #00d4ff 50%, #00ff88 80%);
@@ -46,60 +46,123 @@
     border: 1px solid rgba(0, 212, 255, 0.25);
     border-left: 3px solid #00d4ff;
     border-radius: 8px;
-    padding: 13px 14px; font-size: 13px; color: #b8c7dd; line-height: 1.7; margin: 20px 0 24px; text-align: left;
+    padding: 11px 14px; font-size: 13px; color: #b8c7dd; line-height: 1.7; margin: 16px 0 18px; text-align: left;
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.06) inset;
   }
   .tip b { color: #00d4ff; }
   .search {
-    width: 100%; padding: 12px 16px; font-size: 16px; border-radius: 10px;
+    width: 100%; padding: 11px 16px; font-size: 16px; border-radius: 10px;
     border: 1px solid rgba(0, 212, 255, 0.25); background: rgba(255,255,255,0.04); color: #e6f1ff;
-    outline: none; margin-bottom: 24px;
+    outline: none; margin-bottom: 18px;
   }
   .search::placeholder { color: #55677f; }
   .search:focus { border-color: #00d4ff; box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15), 0 0 20px rgba(0, 212, 255, 0.15); }
-  h2 { font-size: 15px; margin: 28px 4px 12px; color: #00d4ff; font-family: "SF Mono", Consolas, monospace; letter-spacing: 0.12em; }
+  h2 { font-size: 15px; margin: 20px 4px 10px; color: #00d4ff; font-family: "SF Mono", Consolas, monospace; letter-spacing: 0.12em; }
   h2::before { content: "// "; opacity: 0.7; }
   h2:first-of-type { margin-top: 0; }
-  .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 560px) {
-    .cards { grid-template-columns: 1fr 1fr; }
-  }
-  a.card {
-    display: block; text-decoration: none; color: #e6f1ff;
+
+  /* ===== 抽屉式列表：平时只留一行，介绍藏在抽屉里 ===== */
+  .tool-list { display: flex; flex-direction: column; gap: 8px; }
+  .item { position: relative; }
+  .item:hover, .item:focus-within, .item.open { z-index: 30; }
+
+  .row {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: #e6f1ff;
     background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
     border: 1px solid rgba(0, 212, 255, 0.22); border-radius: 10px;
-    padding: 18px; position: relative; overflow: hidden;
+    padding: 12px 12px 12px 14px; position: relative; overflow: hidden;
     backdrop-filter: blur(8px);
-    transition: all 0.2s ease;
+    transition: border-color .2s ease, box-shadow .2s ease;
   }
-  a.card::before {
+  .row::before {
     content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
     background: linear-gradient(#00d4ff, #00ff88); opacity: 0.9;
   }
-  a.card:hover, a.card:focus-visible {
-    transform: translateY(-2px); border-color: #00d4ff;
-    box-shadow: 0 0 24px rgba(0, 212, 255, 0.25), 0 4px 20px rgba(0,0,0,0.4); outline: none;
+  .item:hover .row, .item:focus-within .row, .item.open .row {
+    border-color: #00d4ff;
+    box-shadow: 0 0 24px rgba(0, 212, 255, 0.25), 0 4px 20px rgba(0,0,0,0.4);
   }
-  a.card:active { transform: translateY(0); }
-  .card .icon { font-size: 22px; }
-  .card .name { font-size: 17px; font-weight: 700; margin-top: 6px; word-break: break-all; font-family: "SF Mono", Consolas, monospace; }
-  .card .desc { font-size: 14px; color: #7a8ba8; margin-top: 4px; }
-  .card .path {
-    display: inline-block; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  .row .icon { font-size: 19px; line-height: 1; flex: none; }
+  .row .name {
+    font-size: 15px; font-weight: 700; word-break: break-all;
+    font-family: "SF Mono", Consolas, monospace; flex: 1; min-width: 0;
+  }
+  .row .tag {
+    flex: none; font-size: 11px; color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 999px; padding: 1px 8px;
+  }
+  .row .hint {
+    flex: none; font-size: 12px; color: #55677f; white-space: nowrap;
+    transition: color .2s ease, transform .2s ease;
+  }
+  .item:hover .hint, .item:focus-within .hint, .item.open .hint { color: #00d4ff; }
+  .item:hover .hint::after, .item:focus-within .hint::after, .item.open .hint::after { transform: rotate(90deg); }
+  .hint::after { content: "›"; display: inline-block; margin-left: 2px; transition: transform .2s ease; }
+
+  /* ⓘ 按钮：触屏上点它钉住抽屉，不跳转；桌面上只是辅助入口 */
+  .info-btn {
+    position: absolute; right: 52px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid rgba(0, 212, 255, 0.35); background: rgba(0, 212, 255, 0.08);
+    color: #00d4ff; font-size: 13px; line-height: 1; cursor: pointer;
+    display: none; align-items: center; justify-content: center; padding: 0;
+  }
+  .info-btn:hover { background: rgba(0, 212, 255, 0.2); }
+  @media (hover: none) {
+    .info-btn { display: flex; }
+    .row .hint { display: none; }
+    .row { padding-right: 86px; }
+  }
+
+  /* ===== 抽屉：悬停 / 聚焦 / 点按时从行下方滑出，平时不占版面 ===== */
+  .drawer {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+    background: linear-gradient(135deg, rgba(13, 22, 38, 0.98), rgba(5, 8, 16, 0.98));
+    border: 1px solid rgba(0, 212, 255, 0.45); border-radius: 10px;
+    padding: 14px 16px 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 212, 255, 0.15);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    pointer-events: none;
+  }
+  .drawer::before {
+    content: ""; position: absolute; left: 24px; top: -6px; width: 10px; height: 10px;
+    background: #0d1626; border-left: 1px solid rgba(0, 212, 255, 0.45); border-top: 1px solid rgba(0, 212, 255, 0.45);
+    transform: rotate(45deg);
+  }
+  .item:hover .drawer, .item:focus-within .drawer, .item.open .drawer {
+    opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+  }
+  .drawer .desc { font-size: 14px; color: #b8c7dd; line-height: 1.7; }
+  .drawer .meta { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .drawer .path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px; color: #00d4ff; background: rgba(0, 212, 255, 0.10);
     padding: 2px 8px; border-radius: 999px; word-break: break-all;
   }
-  .card .tag {
-    float: right; font-size: 12px; color: #00d4ff;
-    border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 999px; padding: 1px 8px;
+  .drawer .go {
+    margin-left: auto; flex: none; font-size: 13px; font-weight: 700; color: #050810;
+    background: linear-gradient(90deg, #00d4ff, #00ff88); text-decoration: none;
+    padding: 5px 12px; border-radius: 999px;
   }
+  .drawer .go:hover { filter: brightness(1.1); }
+  .drawer .close {
+    display: none; position: absolute; top: 8px; right: 10px;
+    border: none; background: none; color: #7a8ba8; font-size: 16px; cursor: pointer; padding: 2px 6px;
+  }
+  @media (hover: none) {
+    .item.open .drawer .close { display: block; }
+    .drawer .desc { padding-right: 22px; }
+  }
+
   #empty { display: none; text-align: center; color: #7a8ba8; padding: 32px 0; }
   footer { text-align: center; color: #55677f; font-size: 12px; margin-top: 36px; font-family: monospace; letter-spacing: 0.12em; }
   footer a { color: #00d4ff; text-decoration: none; }
 </style>
 </head>
 <body>
-  <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.0</span></div>
+  <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.1</span></div>
 
   <header>
     <h1>🧰 E的工具箱</h1>
@@ -112,61 +175,103 @@
 
   <section data-group>
     <h2>墨水屏工具</h2>
-    <div class="cards">
-      <a class="card" href="elink/bluefy_BWR_v1.html">
-        <span class="tag">Bluefy</span><span class="icon">🎨</span>
-        <div class="name">bluefy_BWR_v1</div>
-        <div class="desc">三色取模工具 · Bluefy 版</div>
-        <span class="path">elink/bluefy_BWR_v1.html</span>
-      </a>
-      <a class="card" href="elink/bluefy_v3.html">
-        <span class="tag">Bluefy</span><span class="icon">🎛️</span>
-        <div class="name">bluefy_v3</div>
-        <div class="desc">控制台 · Bluefy 版</div>
-        <span class="path">elink/bluefy_v3.html</span>
-      </a>
-      <a class="card" href="elink/ds9.html">
-        <span class="icon">🖥️</span>
-        <div class="name">ds9</div>
-        <div class="desc">墨韵控制台</div>
-        <span class="path">elink/ds9.html</span>
-      </a>
-      <a class="card" href="elink/BWR-Eink.html">
-        <span class="icon">🖨️</span>
-        <div class="name">BWR-Eink</div>
-        <div class="desc">三色墨水屏取模工具</div>
-        <span class="path">elink/BWR-Eink.html</span>
-      </a>
+    <div class="tool-list">
+      <div class="item">
+        <a class="row" href="elink/bluefy_BWR_v1.html">
+          <span class="icon">🎨</span><span class="name">bluefy_BWR_v1</span>
+          <span class="tag">Bluefy</span><span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 bluefy_BWR_v1 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">三色取模工具 · Bluefy 版</div>
+          <div class="meta"><span class="path">elink/bluefy_BWR_v1.html</span><a class="go" href="elink/bluefy_BWR_v1.html">打开工具 →</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <a class="row" href="elink/bluefy_v3.html">
+          <span class="icon">🎛️</span><span class="name">bluefy_v3</span>
+          <span class="tag">Bluefy</span><span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 bluefy_v3 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">控制台 · Bluefy 版</div>
+          <div class="meta"><span class="path">elink/bluefy_v3.html</span><a class="go" href="elink/bluefy_v3.html">打开工具 →</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <a class="row" href="elink/ds9.html">
+          <span class="icon">🖥️</span><span class="name">ds9</span>
+          <span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 ds9 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">墨韵控制台</div>
+          <div class="meta"><span class="path">elink/ds9.html</span><a class="go" href="elink/ds9.html">打开工具 →</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <a class="row" href="elink/BWR-Eink.html">
+          <span class="icon">🖨️</span><span class="name">BWR-Eink</span>
+          <span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 BWR-Eink 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">三色墨水屏取模工具</div>
+          <div class="meta"><span class="path">elink/BWR-Eink.html</span><a class="go" href="elink/BWR-Eink.html">打开工具 →</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section data-group>
     <h2>简历工具</h2>
-    <div class="cards">
-      <a class="card" href="resume/r14-muse-jsonsave.html">
-        <span class="tag">新</span><span class="icon">📄</span>
-        <div class="name">r14-muse-jsonsave</div>
-        <div class="desc">简历编辑器 · 高度可定制版</div>
-        <span class="path">resume/r14-muse-jsonsave.html</span>
-      </a>
+    <div class="tool-list">
+      <div class="item">
+        <a class="row" href="resume/r14-muse-jsonsave.html">
+          <span class="icon">📄</span><span class="name">r14-muse-jsonsave</span>
+          <span class="tag">新</span><span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 r14-muse-jsonsave 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">简历编辑器 · 高度可定制版</div>
+          <div class="meta"><span class="path">resume/r14-muse-jsonsave.html</span><a class="go" href="resume/r14-muse-jsonsave.html">打开工具 →</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section data-group>
     <h2>Git 参考</h2>
-    <div class="cards">
-      <a class="card" href="git_ref/Learn_Git_Branching_36关汇总_图解版_单文件.html">
-        <span class="tag">新</span><span class="icon">🌿</span>
-        <div class="name">Learn Git Branching 36关汇总</div>
-        <div class="desc">36 关全通关汇总 · 每关起始图、目标图与解法命令 · 图解版单文件</div>
-        <span class="path">git_ref/Learn_Git_Branching_36关汇总_图解版_单文件.html</span>
-      </a>
-      <a class="card" href="git_ref/Learn_Git_Branching_36关汇总_原图版_单文件.html">
-        <span class="tag">原图</span><span class="icon">🖼️</span>
-        <div class="name">Learn Git Branching 36关汇总 · 原图版</div>
-        <div class="desc">36 关全通关汇总 · 网站原始截图版 · 单文件</div>
-        <span class="path">git_ref/Learn_Git_Branching_36关汇总_原图版_单文件.html</span>
-      </a>
+    <div class="tool-list">
+      <div class="item">
+        <a class="row" href="git_ref/Learn_Git_Branching_36关汇总_图解版_单文件.html">
+          <span class="icon">🌿</span><span class="name">Learn Git Branching 36关汇总</span>
+          <span class="tag">新</span><span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 Learn Git Branching 36关汇总 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">36 关全通关汇总 · 每关起始图、目标图与解法命令 · 图解版单文件</div>
+          <div class="meta"><span class="path">git_ref/Learn_Git_Branching_36关汇总_图解版_单文件.html</span><a class="go" href="git_ref/Learn_Git_Branching_36关汇总_图解版_单文件.html">打开工具 →</a></div>
+        </div>
+      </div>
+      <div class="item">
+        <a class="row" href="git_ref/Learn_Git_Branching_36关汇总_原图版_单文件.html">
+          <span class="icon">🖼️</span><span class="name">Learn Git Branching 36关汇总 · 原图版</span>
+          <span class="tag">原图</span><span class="hint">详情</span>
+        </a>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看 Learn Git Branching 36关汇总原图版 介绍">ⓘ</button>
+        <div class="drawer">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="desc">36 关全通关汇总 · 网站原始截图版 · 单文件</div>
+          <div class="meta"><span class="path">git_ref/Learn_Git_Branching_36关汇总_原图版_单文件.html</span><a class="go" href="git_ref/Learn_Git_Branching_36关汇总_原图版_单文件.html">打开工具 →</a></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -181,22 +286,57 @@
     (function () {
       var input = document.getElementById('search');
       var empty = document.getElementById('empty');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+      var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
       var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+
+      // 搜索：按整行（含抽屉里的介绍）过滤
       input.addEventListener('input', function () {
         var q = input.value.trim().toLowerCase();
         var visible = 0;
-        cards.forEach(function (card) {
-          var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-          card.style.display = hit ? '' : 'none';
+        items.forEach(function (item) {
+          var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+          item.style.display = hit ? '' : 'none';
           if (hit) visible++;
         });
         groups.forEach(function (group) {
-          var any = Array.prototype.slice.call(group.querySelectorAll('a.card'))
-            .some(function (card) { return card.style.display !== 'none'; });
+          var any = Array.prototype.slice.call(group.querySelectorAll('.item'))
+            .some(function (item) { return item.style.display !== 'none'; });
           group.style.display = any ? '' : 'none';
         });
         empty.style.display = visible ? 'none' : 'block';
+      });
+
+      // 触屏 / 点按：ⓘ 钉住抽屉，✕ 或 Esc 或点别处收起；一次只开一个
+      function closeAll(except) {
+        items.forEach(function (item) {
+          if (item !== except) {
+            item.classList.remove('open');
+            var b = item.querySelector('.info-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      items.forEach(function (item) {
+        var btn = item.querySelector('.info-btn');
+        var closeBtn = item.querySelector('.drawer .close');
+        if (btn) btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = !item.classList.contains('open');
+          closeAll(item);
+          item.classList.toggle('open', willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+        if (closeBtn) closeBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          item.classList.remove('open');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.item')) closeAll(null);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll(null);
       });
     })();
   </script>
