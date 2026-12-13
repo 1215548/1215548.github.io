@@ -1058,13 +1058,33 @@
     };
   }
 
+  // 兼容旧配置：基本信息模块没有头像框时自动补一个，内容不动
+  // （旧版保存的 modules 里没有 .avatar-box，加载后头像上传一直缺失；
+  // 补上后再次保存就会把头像框写进数据里，以后不再需要补）
+  function normalizeModules(html) {
+    if (!html || html.indexOf('avatar-box') !== -1) return html;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    var basic = wrap.querySelector('.module[data-type="basic"] .basic-info-wrap');
+    if (!basic) return html;
+    var box = document.createElement('div');
+    box.className = 'avatar-box';
+    box.setAttribute('onclick', "this.querySelector('input').click()");
+    box.innerHTML = '<img id="avatarImg" src="" style="display:none;">'
+      + '<div class="placeholder" id="avatarPlaceholder">'
+      + '<div style="font-size:32px;">👤</div><div>点击上传</div></div>'
+      + '<input type="file" id="avatarInput" accept="image/*" onchange="uploadAvatar(event)">';
+    basic.appendChild(box);
+    return wrap.innerHTML;
+  }
+
   // 把快照写回页面
   function applySnapshot(data) {
     const header = document.querySelector('#resume .resume-header');
     const container = document.getElementById('modulesContainer');
     if (!header || !container) return false;
     if (typeof data.header === 'string') header.innerHTML = data.header;
-    if (typeof data.modules === 'string') container.innerHTML = data.modules;
+    if (typeof data.modules === 'string') container.innerHTML = normalizeModules(data.modules);
     lastSavedAt = data.savedAt || Date.now();
     return true;
   }
