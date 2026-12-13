@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>E的工具箱</title>
-<meta name="description" content="1215548.github.io E的工具箱：墨水屏取模与控制台、简历编辑器。">
+<meta name="description" content="1215548.github.io E的工具箱：墨水屏取模与控制台、简历编辑器、个人作品。">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -156,13 +156,84 @@
     .drawer .desc { padding-right: 22px; }
   }
 
+
+  /* ===== 个人作品：缩略图 + 作品名，悬停卡片里放简介 + 图片轮播 ===== */
+  .thumb { flex: none; position: relative; width: 96px; height: 72px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0, 212, 255, 0.3); background: rgba(255,255,255,0.04); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pf .info-btn { right: 12px; }
+  .hovercard {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+    background: linear-gradient(135deg, rgba(13, 22, 38, 0.98), rgba(5, 8, 16, 0.98));
+    border: 1px solid rgba(0, 212, 255, 0.45); border-radius: 10px;
+    padding: 14px 16px 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 212, 255, 0.15);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    pointer-events: none;
+  }
+  .hovercard::before {
+    content: ""; position: absolute; left: 24px; top: -6px; width: 10px; height: 10px;
+    background: #0d1626; border-left: 1px solid rgba(0, 212, 255, 0.45); border-top: 1px solid rgba(0, 212, 255, 0.45);
+    transform: rotate(45deg);
+  }
+  .item:hover .hovercard, .item:focus-within .hovercard, .item.open .hovercard {
+    opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+  }
+  .hc-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; font-family: "SF Mono", Consolas, monospace; }
+  .hc-title .tag { font-size: 11px; font-weight: 400; color: #00d4ff; border: 1px solid rgba(0, 212, 255, 0.35); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+  .carousel { position: relative; }
+  .car-link { display: block; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.04); }
+  a.car-link { cursor: pointer; }
+  a.car-link:hover { box-shadow: 0 0 12px rgba(0, 212, 255, 0.4); }
+  .car-img { width: 100%; max-height: 300px; object-fit: contain; display: block; }
+  .car-badge {
+    position: absolute; left: 8px; top: 8px; font-size: 11px; color: #fde68a;
+    background: rgba(0,0,0,0.65); padding: 2px 8px; border-radius: 999px;
+  }
+  .car-prev, .car-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(0, 212, 255, 0.4);
+    background: rgba(5, 8, 16, 0.7); color: #00d4ff; font-size: 17px; line-height: 1;
+    cursor: pointer; padding: 0;
+  }
+  .car-prev { left: 8px; }
+  .car-next { right: 8px; }
+  .car-prev:hover, .car-next:hover { background: rgba(0, 212, 255, 0.25); }
+  .car-dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 6px; }
+  .car-dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: rgba(255,255,255,0.35); cursor: pointer; padding: 0; }
+  .car-dot.on { background: #00d4ff; }
+  .car-count {
+    position: absolute; right: 8px; bottom: 8px; font-size: 11px; color: #b8c7dd;
+    background: rgba(0,0,0,0.6); padding: 1px 7px; border-radius: 999px; font-family: "SF Mono", Consolas, monospace;
+  }
+  .hc-desc { margin: 10px 0 0 18px; font-size: 14px; color: #b8c7dd; line-height: 1.7; }
+  .hc-hw { margin-top: 10px; font-size: 13px; color: #7a8ba8; }
+  .hc-sw { margin-top: 2px; font-size: 13px; color: #7a8ba8; }
+  .hc-video { margin-top: 12px; }
+  .hc-video .go {
+    display: inline-block; font-size: 13px; font-weight: 700; color: #050810;
+    background: linear-gradient(90deg, #00d4ff, #00ff88); text-decoration: none;
+    padding: 6px 14px; border-radius: 999px;
+  }
+  .hc-video .go:hover { filter: brightness(1.1); }
+  .hc-video .novideo { font-size: 13px; color: #fde68a; }
+  .hovercard .close {
+    display: none; position: absolute; top: 8px; right: 10px;
+    border: none; background: none; color: #7a8ba8; font-size: 16px; cursor: pointer; padding: 2px 6px;
+  }
+  @media (hover: none) {
+    .item.open .hovercard .close { display: block; }
+    .hc-title { padding-right: 22px; }
+    .pf .row { padding-right: 48px; }
+  }
+
   #empty { display: none; text-align: center; color: #7a8ba8; padding: 32px 0; }
   footer { text-align: center; color: #55677f; font-size: 12px; margin-top: 36px; font-family: monospace; letter-spacing: 0.12em; }
   footer a { color: #00d4ff; text-decoration: none; }
 </style>
 </head>
 <body>
-  <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.1</span></div>
+  <div class="status"><span><span class="dot"></span>SYSTEM ONLINE</span><span>E-INK // v2.2</span></div>
 
   <header>
     <h1>🧰 E的工具箱</h1>
@@ -171,7 +242,7 @@
 
   <p class="tip">📱 <b>iOS 用户请用 Bluefy 浏览器</b>打开 <b>bluefy_</b> 开头的页面（iPhone 自带的 Safari 及所有 iOS 浏览器都不支持 Web Bluetooth）。</p>
 
-  <input class="search" id="search" type="search" placeholder="搜索工具，比如：取模、控制台、简历…" aria-label="搜索工具">
+  <input class="search" id="search" type="search" placeholder="搜索工具和作品，比如：取模、时钟、相机…" aria-label="搜索工具">
 
   <section data-group>
     <h2>墨水屏工具</h2>
@@ -275,6 +346,150 @@
     </div>
   </section>
 
+  <section data-group>
+    <h2>个人作品</h2>
+    <div class="tool-list">
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/esp12f-simple-clock/缩略图.jpg" alt="ESP12F 简易时钟外观" loading="lazy"></span>
+          <span class="name">ESP12F 简易时钟</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看ESP12F 简易时钟介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">ESP12F 简易时钟 <span class="tag">ESP12F</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/esp12f-simple-clock/缩略图.jpg&quot;, &quot;Portfolio/esp12f-simple-clock/外观.jpg&quot;, &quot;Portfolio/esp12f-simple-clock/IMG_4455.jpg&quot;, &quot;Portfolio/esp12f-simple-clock/IMG_4457.jpg&quot;, &quot;Portfolio/esp12f-simple-clock/IMG_4458.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/esp12f-simple-clock/缩略图.jpg" alt="ESP12F 简易时钟外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button><button type="button" class="car-dot" aria-label="第5张"></button></div>
+            <span class="car-count">1 / 5</span>
+          </div>
+          <ul class="hc-desc"><li>连接wifi通过ntp进行自动更新时间</li><li>显示当前时间、日期、星期及年中日</li></ul>
+          <div class="hc-hw">主控：ESP12F · 屏幕：st7735 · 串口：ch340c</div>
+          <div class="hc-sw">软件：IDE:platformIO / arduino框架 / lvgl / webserver</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/esp32c3-eink-clock/缩略图.jpg" alt="ESP32-C3 墨水屏时钟外观" loading="lazy"></span>
+          <span class="name">ESP32-C3 墨水屏时钟</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看ESP32-C3 墨水屏时钟介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">ESP32-C3 墨水屏时钟 <span class="tag">ESP32-C3</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/esp32c3-eink-clock/缩略图.jpg&quot;, &quot;Portfolio/esp32c3-eink-clock/外观.jpg&quot;, &quot;Portfolio/esp32c3-eink-clock/IMG_4462.jpg&quot;, &quot;Portfolio/esp32c3-eink-clock/IMG_4464.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/esp32c3-eink-clock/缩略图.jpg" alt="ESP32-C3 墨水屏时钟外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button></div>
+            <span class="car-count">1 / 4</span>
+          </div>
+          <ul class="hc-desc"><li>连接wifi通过ntp进行自动更新时间</li><li>显示当前时间、日期、星期及年中日</li><li>显示农历、节日、节气、每时诗词</li><li>通过蓝牙方式更新wifi信息及内置的图片</li></ul>
+          <div class="hc-hw">主控：ESP32C3 · 屏幕：墨水屏</div>
+          <div class="hc-sw">软件：IDE:platformIO / esp-idf框架 / json / html / ble</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/esp32s3-net-clock/缩略图.jpg" alt="ESP32-S3 联网时钟外观" loading="lazy"></span>
+          <span class="name">ESP32-S3 联网时钟</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看ESP32-S3 联网时钟介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">ESP32-S3 联网时钟 <span class="tag">ESP32-S3</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/esp32s3-net-clock/缩略图.jpg&quot;, &quot;Portfolio/esp32s3-net-clock/外观.jpg&quot;, &quot;Portfolio/esp32s3-net-clock/IMG_4476.jpg&quot;, &quot;Portfolio/esp32s3-net-clock/IMG_4477.jpg&quot;, &quot;Portfolio/esp32s3-net-clock/IMG_4478.jpg&quot;, &quot;Portfolio/esp32s3-net-clock/IMG_4480.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/esp32s3-net-clock/缩略图.jpg" alt="ESP32-S3 联网时钟外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button><button type="button" class="car-dot" aria-label="第5张"></button><button type="button" class="car-dot" aria-label="第6张"></button></div>
+            <span class="car-count">1 / 6</span>
+          </div>
+          <ul class="hc-desc"><li>连接wifi通过ntp进行自动更新时间</li><li>显示当前时间、日期、星期及年中日</li><li>显示农历、节日、节气、每时诗词</li><li>显示壁纸，可根据需要选择本地上传壁纸或从网络定时更新壁纸</li><li>通过内置网页的方式更新wifi、apikey、油价省份、天气城市</li><li>截图功能</li><li>触摸输入</li><li>通过内置网页查看截图</li></ul>
+          <div class="hc-hw">主控：ESP32s3-n16r8 · 屏幕：st7701</div>
+          <div class="hc-sw">软件：IDE:platformIO / esp-idf框架 / json / html / lvgl</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/rp2040-camera/缩略图.jpg" alt="RP2040 相机外观" loading="lazy"></span>
+          <span class="name">RP2040 相机</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看RP2040 相机介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">RP2040 相机 <span class="tag">RP2040</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/rp2040-camera/缩略图.jpg&quot;, &quot;Portfolio/rp2040-camera/外观.jpg&quot;, &quot;Portfolio/rp2040-camera/IMG_4482.jpg&quot;, &quot;Portfolio/rp2040-camera/IMG_4483.jpg&quot;, &quot;Portfolio/rp2040-camera/IMG_4486.jpg&quot;, &quot;Portfolio/rp2040-camera/IMG_4487.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/rp2040-camera/缩略图.jpg" alt="RP2040 相机外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button><button type="button" class="car-dot" aria-label="第5张"></button><button type="button" class="car-dot" aria-label="第6张"></button></div>
+            <span class="car-count">1 / 6</span>
+          </div>
+          <ul class="hc-desc"><li>摄像+相册查看</li><li>tf存储</li><li>水印添加</li><li>物品识别与物品拍摄模式</li><li>物品识别：目前实现了摆件与手表的识别</li></ul>
+          <div class="hc-hw">主控：rp2040 · 屏幕：st7789 · 镜头：ov7670</div>
+          <div class="hc-sw">软件：IDE:platformIO / pico-sdk / pico-fatfs / edge impulse</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/stm32f4-gnss-clock/缩略图.jpg" alt="STM32F4 GNSS 时钟外观" loading="lazy"></span>
+          <span class="name">STM32F4 GNSS 时钟</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看STM32F4 GNSS 时钟介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">STM32F4 GNSS 时钟 <span class="tag">STM32F4</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/stm32f4-gnss-clock/缩略图.jpg&quot;, &quot;Portfolio/stm32f4-gnss-clock/外观.jpg&quot;, &quot;Portfolio/stm32f4-gnss-clock/IMG_4469.jpg&quot;, &quot;Portfolio/stm32f4-gnss-clock/IMG_4471.jpg&quot;, &quot;Portfolio/stm32f4-gnss-clock/IMG_4472.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/stm32f4-gnss-clock/缩略图.jpg" alt="STM32F4 GNSS 时钟外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button><button type="button" class="car-dot" aria-label="第5张"></button></div>
+            <span class="car-count">1 / 5</span>
+          </div>
+          <ul class="hc-desc"><li>通过gnss定位模组获取时间</li><li>显示当前定位</li><li>显示当前方位</li><li>显示当前速度、高度</li><li>利用SPI-FLASH存储背景图片、字库</li></ul>
+          <div class="hc-hw">主控：stm32f407vet6 · 屏幕：nt35310 · gnss:gk9501</div>
+          <div class="hc-sw">软件：IDE:MDK / LVGL:日历控件、图片控件等 / 字库、图片更新上位机</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+      <div class="item pf">
+        <div class="row">
+          <span class="thumb"><img src="Portfolio/v3s-net-clock/缩略图.jpg" alt="V3S 联网时钟外观" loading="lazy"></span>
+          <span class="name">V3S 联网时钟</span>
+        </div>
+        <button class="info-btn" type="button" aria-expanded="false" aria-label="查看V3S 联网时钟介绍">ⓘ</button>
+        <div class="hovercard">
+          <button class="close" type="button" aria-label="关闭介绍">✕</button>
+          <div class="hc-title">V3S 联网时钟 <span class="tag">V3S</span></div>
+          <div class="carousel" data-images="[&quot;Portfolio/v3s-net-clock/缩略图.jpg&quot;, &quot;Portfolio/v3s-net-clock/外观.jpg&quot;, &quot;Portfolio/v3s-net-clock/IMG_4491.jpg&quot;, &quot;Portfolio/v3s-net-clock/IMG_4492.jpg&quot;, &quot;Portfolio/v3s-net-clock/IMG_4494.jpg&quot;, &quot;Portfolio/v3s-net-clock/IMG_4495.jpg&quot;, &quot;Portfolio/v3s-net-clock/IMG_4496.jpg&quot;]">
+            <span class="car-link"><img class="car-img" src="Portfolio/v3s-net-clock/缩略图.jpg" alt="V3S 联网时钟外观" loading="lazy"></span>
+            <span class="car-badge">🎬 视频待上传</span>
+            <button class="car-prev" type="button" aria-label="上一张">‹</button>
+            <button class="car-next" type="button" aria-label="下一张">›</button>
+            <div class="car-dots"><button type="button" class="car-dot on" aria-label="第1张"></button><button type="button" class="car-dot" aria-label="第2张"></button><button type="button" class="car-dot" aria-label="第3张"></button><button type="button" class="car-dot" aria-label="第4张"></button><button type="button" class="car-dot" aria-label="第5张"></button><button type="button" class="car-dot" aria-label="第6张"></button><button type="button" class="car-dot" aria-label="第7张"></button></div>
+            <span class="car-count">1 / 7</span>
+          </div>
+          <ul class="hc-desc"><li>通过rlt8723模组连接无线</li><li>通过网络更新时间、壁纸、天气，实现AI文字对话</li><li>本地益智游戏</li><li>本地FC游戏</li><li>本地mp3播放</li><li>通过ssh、stfp更新游戏、mp3</li><li>通过网页配置相应无线、查看截图、上传本地壁纸及其它参数等</li><li>可通过在设备端配置无线参数</li></ul>
+          <div class="hc-hw">主控：V3S 荔枝派Docker模组 【ARM Cortex-A7 32bit】 · 屏幕：480*800 电阻触摸屏 · I2C扩展IO芯片</div>
+          <div class="hc-sw">软件：IDE:交叉编译链 / linux / LVGL:日历控件、图片控件等 / 相关的ko库</div>
+          <div class="hc-video"><span class="novideo">🎬 视频待上传 · 链接写进 Description.md 后自动可点</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <p id="empty">没有找到匹配的工具，换个关键词试试。</p>
 
   <footer>
@@ -318,7 +533,7 @@
       }
       items.forEach(function (item) {
         var btn = item.querySelector('.info-btn');
-        var closeBtn = item.querySelector('.drawer .close');
+        var closeBtn = item.querySelector('.drawer .close, .hovercard .close');
         if (btn) btn.addEventListener('click', function (e) {
           e.stopPropagation();
           var willOpen = !item.classList.contains('open');
@@ -337,6 +552,36 @@
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeAll(null);
+      });
+      // 轮播：每张卡片独立，悬停/钉住时自动播放，箭头与圆点可手动切换
+      document.querySelectorAll('.carousel').forEach(function (car) {
+        var imgs = JSON.parse(car.getAttribute('data-images') || '[]');
+        if (imgs.length < 1) return;
+        var imgEl = car.querySelector('.car-img');
+        var dots = Array.prototype.slice.call(car.querySelectorAll('.car-dot'));
+        var count = car.querySelector('.car-count');
+        var idx = 0, timer = null;
+        function show(i) {
+          idx = (i + imgs.length) % imgs.length;
+          imgEl.src = imgs[idx];
+          dots.forEach(function (d, j) { d.classList.toggle('on', j === idx); });
+          if (count) count.textContent = (idx + 1) + ' / ' + imgs.length;
+        }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function start() { if (imgs.length > 1 && !timer) timer = setInterval(function () { show(idx + 1); }, 3500); }
+        var prev = car.querySelector('.car-prev');
+        var next = car.querySelector('.car-next');
+        if (prev) prev.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); stop(); start(); });
+        if (next) next.addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); stop(); start(); });
+        dots.forEach(function (d, j) { d.addEventListener('click', function (e) { e.stopPropagation(); show(j); stop(); start(); }); });
+        var item = car.closest('.item');
+        if (item) {
+          item.addEventListener('mouseenter', start);
+          item.addEventListener('mouseleave', stop);
+          new MutationObserver(function () { item.classList.contains('open') ? start() : stop(); })
+            .observe(item, { attributes: true, attributeFilter: ['class'] });
+        }
+        show(0);
       });
     })();
   </script>
